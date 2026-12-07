@@ -43,7 +43,8 @@ on Cloudflare. The request form needs the email settings below.
    - Create an account at resend.com, add the domain `forwardkeyhomes.com`, and
      add the DNS records Resend lists (they sit on a `send.` subdomain and do not
      touch the existing mailbox MX records).
-   - `npx wrangler secret put RESEND_API_KEY`
+   - `npx wrangler secret put RESEND_API_KEY` (in Windows PowerShell, type
+     `npx.cmd` if `npx` is blocked by the script policy)
    - Requests go to `REQUEST_TO` in `wrangler.jsonc` (josh@forwardkeyhomes.com).
 3. **Deploy.** `npm run deploy`. The site is live at
    https://forwardkeyhomes.mirror-visions.workers.dev (kept on as a backup address).
@@ -70,8 +71,8 @@ with `npm run deploy`.
    to `185.158.133.1` (Lovable).
 2. At the registrar (the account behind supremedns.com), change the nameservers
    to the two Cloudflare gives you. Wait until Cloudflare shows the domain as Active.
-3. In `wrangler.jsonc`, uncomment the `routes` block (forwardkeyhomes.com and
-   www.forwardkeyhomes.com as custom domains) and run `npm run deploy`. The Worker
+3. `wrangler.jsonc` lists forwardkeyhomes.com and www.forwardkeyhomes.com as
+   custom domains under `routes`; `npm run deploy` attaches them. The Worker
    sends www to the bare domain with a 301, as the old site did.
 4. Once the new site is live on the domain, disconnect the custom domain in
    Lovable and cancel the Lovable plan.

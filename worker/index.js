@@ -166,8 +166,10 @@ async function handleGuide(request, env) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    // One address for search engines, as on the old site: www -> bare domain.
-    if (url.hostname === 'www.forwardkeyhomes.com') {
+    // One address for search engines, as on the old site: https and the bare domain.
+    const onDomain = url.hostname === 'forwardkeyhomes.com' || url.hostname === 'www.forwardkeyhomes.com';
+    if (onDomain && (url.protocol === 'http:' || url.hostname === 'www.forwardkeyhomes.com')) {
+      url.protocol = 'https:';
       url.hostname = 'forwardkeyhomes.com';
       return Response.redirect(url.toString(), 301);
     }
