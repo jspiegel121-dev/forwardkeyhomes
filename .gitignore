@@ -1,0 +1,11 @@
+dist/
+.astro/
+node_modules/
+.env
+.env.*
+.dev.vars
+.DS_Store
+.claude/
+.impeccable/config.local.json
+.wrangler/
+.impeccable/hook.cache.json

@@ -1,0 +1,48 @@
+---
+// Page shell. Markup, classes and the stylesheet are carried over from the
+// original Lovable build so the site looks the same.
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  path: string;
+}
+const { title, description, path } = Astro.props;
+const ogImage = new URL('og.png', new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site)).href;
+// The GitHub Pages copy is built with NOINDEX=true so Google only lists forwardkeyhomes.com.
+const hideFromSearch = process.env.NOINDEX === 'true';
+---
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preload" as="image" href="/assets/forward-key-logo.png" />
+    {path === '/' && <link rel="preload" as="image" href="/assets/indianapolis-home.jpg" fetchpriority="high" />}
+    <link rel="stylesheet" href="/assets/styles.css" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Inter:wght@400;500;600;700&display=swap" />
+    <title>{title}</title>
+    {hideFromSearch && <meta name="robots" content="noindex" />}
+    <meta name="author" content="Forward Key Homes" />
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+  </head>
+  <body>
+    <Header path={path} />
+    <main>
+      <slot />
+    </main>
+    <Footer path={path} />
+    <script is:inline src="/scripts/site.js" defer></script>
+  </body>
+</html>

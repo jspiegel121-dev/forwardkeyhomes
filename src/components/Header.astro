@@ -1,0 +1,21 @@
+---
+import { nav, current, btn } from '../data/site';
+const { path } = Astro.props;
+---
+<header class="site-header">
+  <div class="site-container header-inner">
+    <a class:list={['brand', path === '/' && 'active']} aria-label="Forward Key Homes home" href="/" {...current('/', path)}><img class="brand-logo" src="/assets/forward-key-logo.png" alt="ForwardKey Homes" width="440" height="85" /></a>
+    <nav class="desktop-nav" aria-label="Main navigation">
+      {nav.map((l) => <a class:list={[path === l.to && 'active']} href={l.to} {...current(l.to, path)}>{l.text}</a>)}
+    </nav>
+    <div class="header-actions">
+      <a href="tel:+13175133306" aria-label="Call Forward Key Homes at 317-513-3306" class={`${btn.ghost} h-9 px-4 py-2 phone-link`}><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-phone" aria-hidden="true"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384"></path></svg>317-513-3306</a>
+      <a class:list={[btn.review, 'header-review', path === '/get-my-options' && 'active']} href="/get-my-options" {...current('/get-my-options', path)}>Get My Free Options Review<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+      <button class={`${btn.ghost} h-9 w-9 menu-toggle`} aria-label="Open menu" aria-expanded="false" aria-controls="mobile-nav"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-menu" aria-hidden="true"><path d="M4 5h16"></path><path d="M4 12h16"></path><path d="M4 19h16"></path></svg><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x" aria-hidden="true" hidden><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+    </div>
+  </div>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+    {nav.map((l) => <a class:list={[path === l.to && 'active']} href={l.to} {...current(l.to, path)}>{l.text}</a>)}
+    <a class:list={[btn.review, path === '/get-my-options' && 'active']} href="/get-my-options" {...current('/get-my-options', path)}>Get My Free Options Review<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right" aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+  </nav>
+</header>

@@ -1,0 +1,28 @@
+---
+import { nav, current } from '../data/site';
+const { path } = Astro.props;
+const links = [
+  ...nav,
+  { to: '/get-my-options', text: 'Get My Options' },
+  { to: '/options-guide', text: 'Options Guide' },
+  { to: '/legal-disclaimer', text: 'Legal Disclaimer' },
+];
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="site-container">
+    <div class="footer-main">
+      <div>
+        <a class:list={['brand', path === '/' && 'active']} aria-label="Forward Key Homes home" href="/" {...current('/', path)}><img class="brand-logo" src="/assets/forward-key-logo.png" alt="ForwardKey Homes" width="440" height="85" /></a>
+        <p class="mt-4 flex items-center gap-2 text-xs text-muted-foreground"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-map-pin" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path><circle cx="12" cy="10" r="3"></circle></svg>Indianapolis, Indiana · Locally owned</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer navigation">
+        {links.map((l) => <a class:list={[path === l.to && 'active']} href={l.to} {...current(l.to, path)}>{l.text}</a>)}
+      </nav>
+    </div>
+    <div class="footer-bottom">
+      <span>© {year} Forward Key Homes. All rights reserved.</span>
+      <span>Forward Key Homes provides general information, not legal or financial advice.</span>
+    </div>
+  </div>
+</footer>
