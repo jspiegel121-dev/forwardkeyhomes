@@ -44,7 +44,7 @@ on Cloudflare. The request form needs the email settings below.
      add the DNS records Resend lists (they sit on a `send.` subdomain and do not
      touch the existing mailbox MX records).
    - `npx wrangler secret put RESEND_API_KEY`
-   - Set `REQUEST_TO` in `wrangler.jsonc` to the inbox that should receive requests.
+   - Requests go to `REQUEST_TO` in `wrangler.jsonc` (josh@forwardkeyhomes.com).
 3. **Deploy.** `npm run deploy`. The site is live at
    https://forwardkeyhomes.mirror-visions.workers.dev (kept on as a backup address).
 

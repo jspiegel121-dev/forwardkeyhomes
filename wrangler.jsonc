@@ -27,7 +27,7 @@
   ],
   "vars": {
     // Inbox that receives options review requests (comma-separate several).
-    "REQUEST_TO": "",
+    "REQUEST_TO": "josh@forwardkeyhomes.com",
     // Sender on a domain verified in Resend.
     "REQUEST_FROM": "Forward Key Homes <requests@forwardkeyhomes.com>"
   },
