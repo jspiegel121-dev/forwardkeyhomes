@@ -45,8 +45,16 @@ on Cloudflare. The request form needs the email settings below.
      touch the existing mailbox MX records).
    - `npx wrangler secret put RESEND_API_KEY`
    - Set `REQUEST_TO` in `wrangler.jsonc` to the inbox that should receive requests.
-3. **Deploy.** `npm run deploy`. The site is then live at
-   `https://forwardkeyhomes.<account>.workers.dev`.
+3. **Deploy.** `npm run deploy`. The site is live at
+   https://forwardkeyhomes.mirror-visions.workers.dev (kept on as a backup address).
+
+## GitHub
+
+Repo: https://github.com/jspiegel121-dev/forwardkeyhomes. Every push to `main`
+publishes a test copy to https://jspiegel121-dev.github.io/forwardkeyhomes/ (built
+with `noindex` so Google only lists forwardkeyhomes.com). The forms there do not
+work, because GitHub Pages has no Worker. Cloudflare is deployed from this folder
+with `npm run deploy`.
 
 ## Moving the domain (removes Lovable)
 
@@ -61,9 +69,8 @@ on Cloudflare. The request form needs the email settings below.
    to `185.158.133.1` (Lovable).
 2. At the registrar (the account behind supremedns.com), change the nameservers
    to the two Cloudflare gives you. Wait until Cloudflare shows the domain as Active.
-3. Workers & Pages → `forwardkeyhomes` → Settings → Domains & Routes → add Custom
-   Domains `forwardkeyhomes.com` and `www.forwardkeyhomes.com`.
-4. Rules → Redirect Rules → template **Redirect from WWW to root** (the old site
-   sent www to the bare domain with a 301).
-5. Once the new site is live on the domain, disconnect the custom domain in
+3. In `wrangler.jsonc`, uncomment the `routes` block (forwardkeyhomes.com and
+   www.forwardkeyhomes.com as custom domains) and run `npm run deploy`. The Worker
+   sends www to the bare domain with a 301, as the old site did.
+4. Once the new site is live on the domain, disconnect the custom domain in
    Lovable and cancel the Lovable plan.
