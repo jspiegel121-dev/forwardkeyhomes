@@ -64,6 +64,7 @@ with `npm run deploy`.
    - `MX  forwardkeyhomes.com  mx1.supremebox.com  (priority 10)`
    - `MX  forwardkeyhomes.com  mx2.supremebox.com  (priority 10)`
    - `TXT _dmarc  "v=DMARC1; p=none;"`
+   - the Resend records for the request form (on `send` and `resend._domainkey`)
    - any SPF/DKIM or other records shown in the registrar's DNS panel
    Delete the imported `A` records for `forwardkeyhomes.com` and `www` that point
    to `185.158.133.1` (Lovable).
